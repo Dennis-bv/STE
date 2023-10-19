@@ -1,27 +1,40 @@
 [![Multi-Modality](agorabanner.png)](https://discord.gg/qUtxnK2NMf)
 
-# Paper-Implementation-Template
-A simple reproducible template to implement AI research papers 
+# Straight Through Estimator
+Implementation of STE in pytorch
 
-Paper Link
-
-# Appreciation
-* Lucidrains
-* Agorians
+```python
+import torch 
+import torch.nn as nn
 
 
+class STEFunc(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, input):
+        return torch.sign(torch.clamp(input, min=-1.0, max=1.0))
+    
+    @staticmethod
+    def backward(ctx, grad_output):
+        #Bypass the non differterable operations
+        return grad_output
+    
+class STE(nn.Module):
+    def forward(self, input):
+        return STEFunc.apply(input)
+    
 
-# Install
+# random input
+x = torch.randn(1, 3, 32, 32)
 
-# Usage
+# STE
+ste = STE()
 
-# Architecture
+# forward
+y = ste(x)
 
-# Todo
+print(y)
 
-
-# License
-MIT
+```
 
 # Citations
 
